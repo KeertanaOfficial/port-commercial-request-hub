@@ -1,0 +1,49 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "kn_ApprovalThreshold",
+      "Value": "10000",
+      "DefaultValue": "10000",
+      "Name": {
+        "Default": "Approval Threshold",
+        "ByLcid": {
+          "1033": "Approval Threshold"
+        }
+      },
+      "TypeId": 100000001,
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "kn_ApproverEmail",
+      "Value": "KeertanaNandyala@portdemo.onmicrosoft.com",
+      "DefaultValue": "KeertanaNandyala@portdemo.onmicrosoft.com",
+      "Name": {
+        "Default": "Approver Email",
+        "ByLcid": {
+          "1033": "Approver Email"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Your work account email",
+        "ByLcid": {
+          "1033": "Your work account email"
+        }
+      },
+      "IsRequired": false
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "kn_sharedapprovals_9e4eb",
+      "ConnectionId": "a0e21b23b2384f6c9d74ba1c0286730a",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+    },
+    {
+      "LogicalName": "kn_sharedcommondataserviceforapps_a2527",
+      "ConnectionId": "c3ba006a8845475383f1af91f4f6afff",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    }
+  ],
+  "CopilotAgents": []
+}
