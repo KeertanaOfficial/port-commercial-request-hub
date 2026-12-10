@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{919e34cb-f6f3-f111-84eb-000d3a3b728e}" Name="Service Request Process" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <XamlFileName>/Workflows/ServiceRequestProcess-919E34CB-F6F3-F111-84EB-000D3A3B728E.xaml</XamlFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>4</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>1</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>1</StateCode>
+  <StatusCode>2</StatusCode>
+  <processorder>100</processorder>
+  <RunAs>1</RunAs>
+  <UniqueName>kn_servicerequestprocess</UniqueName>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <BusinessProcessType>0</BusinessProcessType>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ProcessTriggerScope>1</ProcessTriggerScope>
+  <ModernFlowType>0</ModernFlowType>
+  <PrimaryEntity>kn_ServiceRequest</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1033" description="Service Request Process" />
+  </LocalizedNames>
+  <labels>
+    <steplabels id="{3e62f538-1a8d-4d92-867d-54646106689b}">
+      <label languagecode="1033" description="Intake" />
+    </steplabels>
+    <steplabels id="{55279c9b-14cc-41cb-b9ef-8373d0b0d596}">
+      <label languagecode="1033" description="Request Type" />
+    </steplabels>
+    <steplabels id="{8f67a3f9-b9c9-4bf2-a82c-07e2297e9b61}">
+      <label languagecode="1033" description="Customer Account" />
+    </steplabels>
+    <steplabels id="{b487a545-efd6-44bd-851c-f97662eaeff1}">
+      <label languagecode="1033" description="Description" />
+    </steplabels>
+    <steplabels id="{68585504-0d6e-43b6-a02c-767c89447523}">
+      <label languagecode="1033" description="Review" />
+    </steplabels>
+    <steplabels id="{7a2d0287-34cc-4c51-b303-61dd120f840e}">
+      <label languagecode="1033" description="Estimated Value" />
+    </steplabels>
+    <steplabels id="{fc221760-2982-4cdb-8ce4-b62cb5004814}">
+      <label languagecode="1033" description="Request Status" />
+    </steplabels>
+    <steplabels id="{244aee87-ffe7-4f51-9977-abed134241c4}">
+      <label languagecode="1033" description="Approval" />
+    </steplabels>
+    <steplabels id="{ad06b3dd-a9be-4080-874f-acb990eb2678}">
+      <label languagecode="1033" description="Approval Notes" />
+    </steplabels>
+    <steplabels id="{6c78180f-b925-44c4-ad2c-e0575ba1b4e6}">
+      <label languagecode="1033" description="Resolved" />
+    </steplabels>
+    <steplabels id="{e17948e5-69d9-435a-a619-a640c6320fd2}">
+      <label languagecode="1033" description="Request Status" />
+    </steplabels>
+  </labels>
+</Workflow>

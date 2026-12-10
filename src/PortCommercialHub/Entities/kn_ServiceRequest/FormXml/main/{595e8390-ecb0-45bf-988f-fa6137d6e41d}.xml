@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{595e8390-ecb0-45bf-988f-fa6137d6e41d}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{13aeef24-cf33-4de8-aab8-e7a4882abc4f}" IsUserDefined="1" name="Request Details">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{892d6461-420c-400a-991c-012a29dfc4bb}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{14ad4d7e-a92e-4569-a343-78a35acd21a0}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Details" languagecode="1033" />
+                        </labels>
+                        <control id="kn_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="kn_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{81463396-373a-4843-8a19-618e4eca5bba}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Title" languagecode="1033" />
+                        </labels>
+                        <control id="kn_requesttitle" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="kn_requesttitle" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{586371bb-5781-46bc-8d65-875ab08d3182}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Type" languagecode="1033" />
+                        </labels>
+                        <control id="kn_requesttype" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="kn_requesttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{acadc5a0-b225-4ae7-840d-d40ac51ef234}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Request Status" languagecode="1033" />
+                        </labels>
+                        <control id="kn_requeststatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="kn_requeststatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c0cd1335-d701-4f73-b12e-9005e6d72357}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Submitted On" languagecode="1033" />
+                        </labels>
+                        <control id="kn_submittedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="kn_submittedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{216b8955-9313-4a7d-b277-a0c66b078582}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="kn_description" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="kn_description" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{89acd218-5b71-4c90-8e9b-9f0868546325}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Request Details_section_3" id="c2a73d28-2848-424d-9893-5cc9b6ec64ff" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{987d4aae-c4a5-4cd4-a9e8-e8c20e27ec36}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Customer Account" languagecode="1033" />
+                        </labels>
+                        <control id="kn_customeraccount" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="kn_customeraccount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2b5301f6-1e46-468f-a7ea-c9694833067a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Customer Contact" languagecode="1033" />
+                        </labels>
+                        <control id="kn_customercontact" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="kn_customercontact" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Request Details_section_4" id="3f126319-1357-4df7-b4db-41d31ae6c8e0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{50f31fca-4c20-4ccb-ac17-c144df613a73}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Estimated Value" languagecode="1033" />
+                        </labels>
+                        <control id="kn_estimatedvalue" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="kn_estimatedvalue" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{14c8cb93-d7aa-4864-a39c-ec7e17fac7ec}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Approval Notes" languagecode="1033" />
+                        </labels>
+                        <control id="kn_approvalnotes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="kn_approvalnotes" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{847c8ccb-84a8-4379-903f-5dec74b8b1f3}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{cf86f5af-0880-4eca-bce2-d8f41fc71c0c}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{807cb1e6-1163-4e85-b777-817f91e01ea5}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{7fede58b-fc35-4e92-a31b-66283310a781}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{1395149e-5080-4321-a16e-572402298f73}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{60b26dfc-5abd-4ab5-ab48-da2fc65ec1c4}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d0f1c670-62d8-4733-b6bd-4e5167c676d3}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{5049be18-0cf1-4dc9-9928-fd788e69a960}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{af53855f-9558-41da-9660-89717818ec23}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{3e62f538-1a8d-4d92-867d-54646106689b}" name="StageStep3" locklevel="0" expanded="true" visible="false" labelid="{3c14af63-18df-45ed-ab50-aa255e3ac049}">
+          <labels>
+            <label description="Intake" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{0f06084c-abab-97a3-67a9-abd4707ca850}" name="StageStep3_section1" labelid="{a1222978-93f6-487d-8ac3-406485b58500}">
+                  <labels>
+                    <label description="Intake" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{55279c9b-14cc-41cb-b9ef-8373d0b0d596}" showlabel="true" visible="true" labelid="{78256f1e-9df8-43e0-b1d4-1ebaf4f9130e}">
+                        <labels>
+                          <label description="Request Type" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_requesttype" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="kn_requesttype" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8f67a3f9-b9c9-4bf2-a82c-07e2297e9b61}" showlabel="true" visible="true" labelid="{016301ed-8a26-468c-bf36-65a77af55c1d}">
+                        <labels>
+                          <label description="Customer Account" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_customeraccount" classid="{270bd3db-d9af-4782-9025-509e298dec0a}" datafieldname="kn_customeraccount" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b487a545-efd6-44bd-851c-f97662eaeff1}" showlabel="true" visible="true" labelid="{90ea3d3a-79bc-4257-8f8e-b6c1db2c13cc}">
+                        <labels>
+                          <label description="Description" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_description" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="kn_description" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{68585504-0d6e-43b6-a02c-767c89447523}" name="StageStep11" locklevel="0" expanded="true" visible="false" labelid="{a9c13297-004b-409f-9722-b57cdf1dd226}">
+          <labels>
+            <label description="Review" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{e9e5b228-292b-037a-b584-b3a40abbd46a}" name="StageStep11_section1" labelid="{d8b756fa-8d92-479d-b356-c2ed4e1ed353}">
+                  <labels>
+                    <label description="Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7a2d0287-34cc-4c51-b303-61dd120f840e}" showlabel="true" visible="true" labelid="{9407bef2-b7bf-4ba1-a2fc-2d4d547ac5f9}">
+                        <labels>
+                          <label description="Estimated Value" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_estimatedvalue" classid="{533b9e00-756b-4312-95a0-dc888637ac78}" datafieldname="kn_estimatedvalue" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fc221760-2982-4cdb-8ce4-b62cb5004814}" showlabel="true" visible="true" labelid="{9bdcff72-9a20-4108-959c-7d5ad35bc6e6}">
+                        <labels>
+                          <label description="Request Status" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_requeststatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="kn_requeststatus" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{244aee87-ffe7-4f51-9977-abed134241c4}" name="StageStep17" locklevel="0" expanded="true" visible="false" labelid="{7e894e93-f71f-4cba-bafb-29f2227d3d35}">
+          <labels>
+            <label description="Approval" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{a0ce7aa9-a656-8f4f-a092-3a24956ab06d}" name="StageStep17_section1" labelid="{577e3115-246b-4864-b338-7f445187b0f7}">
+                  <labels>
+                    <label description="Approval" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{ad06b3dd-a9be-4080-874f-acb990eb2678}" showlabel="true" visible="true" labelid="{a78772c5-bdd0-4e8b-9ebf-bba833665a32}">
+                        <labels>
+                          <label description="Approval Notes" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_approvalnotes" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="kn_approvalnotes" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab verticallayout="true" id="{6c78180f-b925-44c4-ad2c-e0575ba1b4e6}" name="StageStep21" locklevel="0" expanded="true" visible="false" labelid="{6cda7f10-0ae2-4f8c-811a-24f1a241a359}">
+          <labels>
+            <label description="Resolved" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showbar="false" columns="1" id="{e51b5b65-5bf4-a4a8-3769-75ca511b772d}" name="StageStep21_section1" labelid="{c5b69591-510a-47b7-b927-ab2105b8513c}">
+                  <labels>
+                    <label description="Resolved" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{e17948e5-69d9-435a-a619-a640c6320fd2}" showlabel="true" visible="true" labelid="{8fa8fb25-c2bf-4eb8-a3f5-27f3d2253f88}">
+                        <labels>
+                          <label description="Request Status" languagecode="1033" />
+                        </labels>
+                        <control id="bpf_kn_servicerequest_kn_servicerequestprocess:kn_requeststatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="kn_requeststatus" relationship="bpf_kn_servicerequest_kn_servicerequestprocess" isrequired="false" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
