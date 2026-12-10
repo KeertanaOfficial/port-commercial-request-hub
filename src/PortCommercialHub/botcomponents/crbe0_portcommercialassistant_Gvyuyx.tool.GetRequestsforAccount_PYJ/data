@@ -1,0 +1,14 @@
+kind: WorkflowTool
+workflowId: a8f32c2e-21ce-3244-ae3f-e9d5ce94c15e
+toolInputs:
+  - name: text
+    displayName: AccountName
+
+toolOutputs:
+  - name: text
+    displayName: RequestsSummary
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker

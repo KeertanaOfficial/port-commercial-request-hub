@@ -14,7 +14,7 @@
           <columns>
             <column width="100%">
               <sections>
-                <section showlabel="false" showbar="false" IsUserDefined="0" id="{892d6461-420c-400a-991c-012a29dfc4bb}">
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{892d6461-420c-400a-991c-012a29dfc4bb}" name="MainForm">
                   <labels>
                     <label description="General" languagecode="1033" />
                   </labels>
@@ -49,6 +49,14 @@
                           <label description="Request Status" languagecode="1033" />
                         </labels>
                         <control id="kn_requeststatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="kn_requeststatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cce01700-0e9b-48a2-95be-c8e0d5a46100}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Priority" languagecode="1033" />
+                        </labels>
+                        <control id="kn_priority" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="kn_priority" disabled="false" />
                       </cell>
                     </row>
                     <row>

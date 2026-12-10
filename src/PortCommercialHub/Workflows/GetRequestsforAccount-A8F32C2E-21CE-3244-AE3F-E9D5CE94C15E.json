@@ -1,0 +1,2918 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        },
+        "connection": {
+          "connectionReferenceLogicalName": "kn_sharedcommondataserviceforapps_a2527"
+        },
+        "runtimeSource": "embedded",
+        "connectionName": "shared-commondataser-77ee2984-1d77-441a-9d6e-7e087b5c3b57",
+        "impersonation": {
+          "source": "invoker"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "AccountName",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true,
+                  "description": ""
+                }
+              },
+              "required": [
+                "text"
+              ]
+            }
+          },
+          "metadata": {
+            "associatedData": {
+              "graph": {
+                "name": "Get Requests for Account",
+                "nodes": [
+                  {
+                    "id": "start-3fb39886-ea7e-4ae1-8ed1-1ece2be38e4f",
+                    "name": "When an agent calls the flow",
+                    "type": "start",
+                    "version": 1,
+                    "position": {
+                      "x": -330.73683482831063,
+                      "y": -387.9917669625429
+                    },
+                    "data": {
+                      "config": {
+                        "triggerType": "connector",
+                        "connector": {
+                          "apiName": "Skills",
+                          "operationName": "When_an_agent_calls_the_flow",
+                          "displayName": "When an agent calls the flow",
+                          "kind": "Skills",
+                          "inputs": {
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "title": "AccountName",
+                                  "type": "string",
+                                  "x-ms-content-hint": "TEXT",
+                                  "x-ms-dynamically-added": true,
+                                  "description": ""
+                                }
+                              },
+                              "required": [
+                                "text"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {},
+                            "required": []
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 261,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-e8c76c97-0410-4cff-be20-a697081f8bbb",
+                    "name": "Respond to the agent",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 1282.815234263471,
+                      "y": -385.15351433041764
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "response",
+                        "operationName": "response",
+                        "displayName": "Respond to the agent",
+                        "category": "request",
+                        "categoryDisplayName": "Request",
+                        "iconUri": "",
+                        "brandColor": "",
+                        "parameters": {
+                          "schema": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "title": "RequestsSummary",
+                                "type": "string",
+                                "x-ms-content-hint": "TEXT",
+                                "x-ms-dynamically-added": true
+                              }
+                            },
+                            "required": [
+                              "text"
+                            ]
+                          },
+                          "body": {
+                            "text": "@string(body('Select'))"
+                          }
+                        },
+                        "description": "Respond to the calling agent with typed outputs.",
+                        "kind": "Skills"
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "connector-d15283c6-2041-40f6-84d9-3254c83faa5c",
+                    "name": "List Rows from Accounts",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 13,
+                      "y": -390
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "displayName": "Microsoft Dataverse",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png",
+                        "brandColor": "",
+                        "operationName": "ListRecords",
+                        "operationType": "OpenApiConnection",
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "x-ms-odata-metadata-full": {
+                              "type": "boolean",
+                              "title": "Return Full Metadata",
+                              "description": "The header parameter to customer to opt-in returning full odata metadata in response.",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "x-ms-odata-metadata-full"
+                            },
+                            "entityName": {
+                              "type": "string",
+                              "title": "Table name",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetEntities",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "EntitySetName",
+                                "itemTitlePath": "DisplayCollectionName/UserLocalizedLabel/Label"
+                              },
+                              "description": "Choose a table",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "entityName"
+                            },
+                            "$select": {
+                              "type": "string",
+                              "title": "Select columns",
+                              "description": "Enter a comma-separated list of column unique names to limit which columns are listed",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$select"
+                            },
+                            "$filter": {
+                              "type": "string",
+                              "title": "Filter rows",
+                              "description": "Enter an OData style filter expression to limit which rows are listed",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$filter"
+                            },
+                            "$orderby": {
+                              "type": "string",
+                              "title": "Sort By",
+                              "description": "Columns to sort by in OData orderBy style (excluding lookups)",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$orderby"
+                            },
+                            "$expand": {
+                              "type": "string",
+                              "title": "Expand Query",
+                              "description": "Enter an Odata style expand query to list related rows",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "$expand"
+                            },
+                            "fetchXml": {
+                              "type": "string",
+                              "title": "Fetch Xml Query",
+                              "description": "Enter a Fetch XML query for advanced customization",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "fetchXml"
+                            },
+                            "$top": {
+                              "type": "integer",
+                              "title": "Row count",
+                              "format": "int32",
+                              "description": "Enter the number of rows to be listed (default = 5000)",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$top"
+                            },
+                            "$skiptoken": {
+                              "type": "string",
+                              "title": "Skip token",
+                              "description": "Enter the skip token obtained from a previous run to list rows from the next page",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "$skiptoken"
+                            },
+                            "partitionId": {
+                              "type": "string",
+                              "title": "Partition ID",
+                              "description": "An option to specify the partitionId while retrieving data for NoSQL tables",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "partitionId"
+                            }
+                          },
+                          "required": [
+                            "entityName"
+                          ]
+                        },
+                        "connectionName": "shared_commondataserviceforapps",
+                        "parameters": {
+                          "entityName": "accounts",
+                          "$top": 1,
+                          "$filter": "name eq '@{triggerOutputs()?['body/text']}'"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stageid": {
+                                      "type": "string",
+                                      "title": "(Deprecated) Process Stage",
+                                      "format": "guid",
+                                      "description": "Shows the ID of the stage.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "stageid"
+                                    },
+                                    "traversedpath": {
+                                      "type": "string",
+                                      "title": "(Deprecated) Traversed Path",
+                                      "description": "For internal use only.",
+                                      "maxLength": 1250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "traversedpath"
+                                    },
+                                    "accountid": {
+                                      "type": "string",
+                                      "title": "Account",
+                                      "format": "guid",
+                                      "description": "Unique identifier of the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "accountid"
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "title": "Account Name",
+                                      "description": "Type the company or business name.",
+                                      "maxLength": 160,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "name"
+                                    },
+                                    "accountnumber": {
+                                      "type": "string",
+                                      "title": "Account Number",
+                                      "description": "Type an ID number or code for the account to quickly search and identify the account in system views.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "accountnumber"
+                                    },
+                                    "accountratingcode": {
+                                      "type": "integer",
+                                      "title": "Account Rating",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "28ef681e-b91f-4988-9647-10eea2f33bd0"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a rating to indicate the value of the customer account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "accountratingcode"
+                                    },
+                                    "address1_composite": {
+                                      "type": "string",
+                                      "title": "Address 1",
+                                      "description": "Shows the complete primary address.",
+                                      "maxLength": 1000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_composite"
+                                    },
+                                    "address1_addresstypecode": {
+                                      "type": "integer",
+                                      "title": "Address 1: Address Type",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "4e51f924-e47d-4f69-811a-cd387c9750d4"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the primary address type.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_addresstypecode"
+                                    },
+                                    "address1_city": {
+                                      "type": "string",
+                                      "title": "Address 1: City",
+                                      "description": "Type the city for the primary address.",
+                                      "maxLength": 80,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "address1_city"
+                                    },
+                                    "address1_country": {
+                                      "type": "string",
+                                      "title": "Address 1: Country/Region",
+                                      "description": "Type the country or region for the primary address.",
+                                      "maxLength": 80,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_country"
+                                    },
+                                    "address1_county": {
+                                      "type": "string",
+                                      "title": "Address 1: County",
+                                      "description": "Type the county for the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_county"
+                                    },
+                                    "address1_fax": {
+                                      "type": "string",
+                                      "title": "Address 1: Fax",
+                                      "description": "Type the fax number associated with the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_fax"
+                                    },
+                                    "address1_freighttermscode": {
+                                      "type": "integer",
+                                      "title": "Address 1: Freight Terms",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "e7c8f2bf-c314-4d3d-bb8e-83726acf99e8"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the freight terms for the primary address to make sure shipping orders are processed correctly.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_freighttermscode"
+                                    },
+                                    "address1_addressid": {
+                                      "type": "string",
+                                      "title": "Address 1: ID",
+                                      "format": "guid",
+                                      "description": "Unique identifier for address 1.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_addressid"
+                                    },
+                                    "address1_latitude": {
+                                      "type": "number",
+                                      "title": "Address 1: Latitude",
+                                      "format": "double",
+                                      "description": "Type the latitude value for the primary address for use in mapping and other applications.",
+                                      "maximum": 90,
+                                      "minimum": -90,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_latitude"
+                                    },
+                                    "address1_longitude": {
+                                      "type": "number",
+                                      "title": "Address 1: Longitude",
+                                      "format": "double",
+                                      "description": "Type the longitude value for the primary address for use in mapping and other applications.",
+                                      "maximum": 180,
+                                      "minimum": -180,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_longitude"
+                                    },
+                                    "address1_name": {
+                                      "type": "string",
+                                      "title": "Address 1: Name",
+                                      "description": "Type a descriptive name for the primary address, such as Corporate Headquarters.",
+                                      "maxLength": 200,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_name"
+                                    },
+                                    "address1_postofficebox": {
+                                      "type": "string",
+                                      "title": "Address 1: Post Office Box",
+                                      "description": "Type the post office box number of the primary address.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_postofficebox"
+                                    },
+                                    "address1_primarycontactname": {
+                                      "type": "string",
+                                      "title": "Address 1: Primary Contact Name",
+                                      "description": "Type the name of the main contact at the account's primary address.",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_primarycontactname"
+                                    },
+                                    "address1_shippingmethodcode": {
+                                      "type": "integer",
+                                      "title": "Address 1: Shipping Method",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "064a6cf1-ec3d-4e57-bfb7-011e168cf35f"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a shipping method for deliveries sent to this address.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_shippingmethodcode"
+                                    },
+                                    "address1_stateorprovince": {
+                                      "type": "string",
+                                      "title": "Address 1: State/Province",
+                                      "description": "Type the state or province of the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_stateorprovince"
+                                    },
+                                    "address1_line1": {
+                                      "type": "string",
+                                      "title": "Address 1: Street 1",
+                                      "description": "Type the first line of the primary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "address1_line1"
+                                    },
+                                    "address1_line2": {
+                                      "type": "string",
+                                      "title": "Address 1: Street 2",
+                                      "description": "Type the second line of the primary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "address1_line2"
+                                    },
+                                    "address1_line3": {
+                                      "type": "string",
+                                      "title": "Address 1: Street 3",
+                                      "description": "Type the third line of the primary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_line3"
+                                    },
+                                    "address1_telephone2": {
+                                      "type": "string",
+                                      "title": "Address 1: Telephone 2",
+                                      "description": "Type a second phone number associated with the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_telephone2"
+                                    },
+                                    "address1_telephone3": {
+                                      "type": "string",
+                                      "title": "Address 1: Telephone 3",
+                                      "description": "Type a third phone number associated with the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_telephone3"
+                                    },
+                                    "address1_upszone": {
+                                      "type": "string",
+                                      "title": "Address 1: UPS Zone",
+                                      "description": "Type the UPS zone of the primary address to make sure shipping charges are calculated correctly and deliveries are made promptly, if shipped by UPS.",
+                                      "maxLength": 4,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_upszone"
+                                    },
+                                    "address1_utcoffset": {
+                                      "type": "integer",
+                                      "title": "Address 1: UTC Offset",
+                                      "format": "int32",
+                                      "description": "Select the time zone, or UTC offset, for this address so that other people can reference it when they contact someone at this address.",
+                                      "maximum": 1500,
+                                      "minimum": -1500,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_utcoffset"
+                                    },
+                                    "address1_postalcode": {
+                                      "type": "string",
+                                      "title": "Address 1: ZIP/Postal Code",
+                                      "description": "Type the ZIP Code or postal code for the primary address.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "address1_postalcode"
+                                    },
+                                    "address2_composite": {
+                                      "type": "string",
+                                      "title": "Address 2",
+                                      "description": "Shows the complete secondary address.",
+                                      "maxLength": 1000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_composite"
+                                    },
+                                    "address2_addresstypecode": {
+                                      "type": "integer",
+                                      "title": "Address 2: Address Type",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "e0007867-4731-4d30-8efe-dea46640c1bb"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the secondary address type.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_addresstypecode"
+                                    },
+                                    "address2_city": {
+                                      "type": "string",
+                                      "title": "Address 2: City",
+                                      "description": "Type the city for the secondary address.",
+                                      "maxLength": 80,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_city"
+                                    },
+                                    "address2_country": {
+                                      "type": "string",
+                                      "title": "Address 2: Country/Region",
+                                      "description": "Type the country or region for the secondary address.",
+                                      "maxLength": 80,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_country"
+                                    },
+                                    "address2_county": {
+                                      "type": "string",
+                                      "title": "Address 2: County",
+                                      "description": "Type the county for the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_county"
+                                    },
+                                    "address2_fax": {
+                                      "type": "string",
+                                      "title": "Address 2: Fax",
+                                      "description": "Type the fax number associated with the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_fax"
+                                    },
+                                    "address2_freighttermscode": {
+                                      "type": "integer",
+                                      "title": "Address 2: Freight Terms",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "d4bde505-3332-439a-9cff-98074e8dd32e"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the freight terms for the secondary address to make sure shipping orders are processed correctly.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_freighttermscode"
+                                    },
+                                    "address2_addressid": {
+                                      "type": "string",
+                                      "title": "Address 2: ID",
+                                      "format": "guid",
+                                      "description": "Unique identifier for address 2.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_addressid"
+                                    },
+                                    "address2_latitude": {
+                                      "type": "number",
+                                      "title": "Address 2: Latitude",
+                                      "format": "double",
+                                      "description": "Type the latitude value for the secondary address for use in mapping and other applications.",
+                                      "maximum": 90,
+                                      "minimum": -90,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_latitude"
+                                    },
+                                    "address2_longitude": {
+                                      "type": "number",
+                                      "title": "Address 2: Longitude",
+                                      "format": "double",
+                                      "description": "Type the longitude value for the secondary address for use in mapping and other applications.",
+                                      "maximum": 180,
+                                      "minimum": -180,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_longitude"
+                                    },
+                                    "address2_name": {
+                                      "type": "string",
+                                      "title": "Address 2: Name",
+                                      "description": "Type a descriptive name for the secondary address, such as Corporate Headquarters.",
+                                      "maxLength": 200,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_name"
+                                    },
+                                    "address2_postofficebox": {
+                                      "type": "string",
+                                      "title": "Address 2: Post Office Box",
+                                      "description": "Type the post office box number of the secondary address.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_postofficebox"
+                                    },
+                                    "address2_primarycontactname": {
+                                      "type": "string",
+                                      "title": "Address 2: Primary Contact Name",
+                                      "description": "Type the name of the main contact at the account's secondary address.",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_primarycontactname"
+                                    },
+                                    "address2_shippingmethodcode": {
+                                      "type": "integer",
+                                      "title": "Address 2: Shipping Method",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "042dbe8b-f24d-450e-8b36-d75421012a3f"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a shipping method for deliveries sent to this address.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_shippingmethodcode"
+                                    },
+                                    "address2_stateorprovince": {
+                                      "type": "string",
+                                      "title": "Address 2: State/Province",
+                                      "description": "Type the state or province of the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_stateorprovince"
+                                    },
+                                    "address2_line1": {
+                                      "type": "string",
+                                      "title": "Address 2: Street 1",
+                                      "description": "Type the first line of the secondary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_line1"
+                                    },
+                                    "address2_line2": {
+                                      "type": "string",
+                                      "title": "Address 2: Street 2",
+                                      "description": "Type the second line of the secondary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_line2"
+                                    },
+                                    "address2_line3": {
+                                      "type": "string",
+                                      "title": "Address 2: Street 3",
+                                      "description": "Type the third line of the secondary address.",
+                                      "maxLength": 250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_line3"
+                                    },
+                                    "address2_telephone1": {
+                                      "type": "string",
+                                      "title": "Address 2: Telephone 1",
+                                      "description": "Type the main phone number associated with the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_telephone1"
+                                    },
+                                    "address2_telephone2": {
+                                      "type": "string",
+                                      "title": "Address 2: Telephone 2",
+                                      "description": "Type a second phone number associated with the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_telephone2"
+                                    },
+                                    "address2_telephone3": {
+                                      "type": "string",
+                                      "title": "Address 2: Telephone 3",
+                                      "description": "Type a third phone number associated with the secondary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_telephone3"
+                                    },
+                                    "address2_upszone": {
+                                      "type": "string",
+                                      "title": "Address 2: UPS Zone",
+                                      "description": "Type the UPS zone of the secondary address to make sure shipping charges are calculated correctly and deliveries are made promptly, if shipped by UPS.",
+                                      "maxLength": 4,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_upszone"
+                                    },
+                                    "address2_utcoffset": {
+                                      "type": "integer",
+                                      "title": "Address 2: UTC Offset",
+                                      "format": "int32",
+                                      "description": "Select the time zone, or UTC offset, for this address so that other people can reference it when they contact someone at this address.",
+                                      "maximum": 1500,
+                                      "minimum": -1500,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_utcoffset"
+                                    },
+                                    "address2_postalcode": {
+                                      "type": "string",
+                                      "title": "Address 2: ZIP/Postal Code",
+                                      "description": "Type the ZIP Code or postal code for the secondary address.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address2_postalcode"
+                                    },
+                                    "address1_telephone1": {
+                                      "type": "string",
+                                      "title": "Address Phone",
+                                      "description": "Type the main phone number associated with the primary address.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "address1_telephone1"
+                                    },
+                                    "aging30": {
+                                      "type": "number",
+                                      "title": "Aging 30",
+                                      "format": "currency",
+                                      "description": "For system use only.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging30"
+                                    },
+                                    "aging30_base": {
+                                      "type": "number",
+                                      "title": "Aging 30 (Base)",
+                                      "format": "currency",
+                                      "description": "The base currency equivalent of the aging 30 field.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging30_base"
+                                    },
+                                    "aging60": {
+                                      "type": "number",
+                                      "title": "Aging 60",
+                                      "format": "currency",
+                                      "description": "For system use only.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging60"
+                                    },
+                                    "aging60_base": {
+                                      "type": "number",
+                                      "title": "Aging 60 (Base)",
+                                      "format": "currency",
+                                      "description": "The base currency equivalent of the aging 60 field.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging60_base"
+                                    },
+                                    "aging90": {
+                                      "type": "number",
+                                      "title": "Aging 90",
+                                      "format": "currency",
+                                      "description": "For system use only.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging90"
+                                    },
+                                    "aging90_base": {
+                                      "type": "number",
+                                      "title": "Aging 90 (Base)",
+                                      "format": "currency",
+                                      "description": "The base currency equivalent of the aging 90 field.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "aging90_base"
+                                    },
+                                    "revenue": {
+                                      "type": "number",
+                                      "title": "Annual Revenue",
+                                      "format": "currency",
+                                      "description": "Type the annual revenue for the account, used as an indicator in financial performance analysis.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "revenue"
+                                    },
+                                    "revenue_base": {
+                                      "type": "number",
+                                      "title": "Annual Revenue (Base)",
+                                      "format": "currency",
+                                      "description": "Shows the annual revenue converted to the system's default base currency. The calculations use the exchange rate specified in the Currencies area.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "revenue_base"
+                                    },
+                                    "businesstypecode": {
+                                      "type": "integer",
+                                      "title": "Business Type",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "088101ce-83c4-40cd-9b8b-97bdb52bdcfa"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the legal designation or other business type of the account for contracts or reporting purposes.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "businesstypecode"
+                                    },
+                                    "accountcategorycode": {
+                                      "type": "integer",
+                                      "title": "Category",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "118771ca-6fb9-4f60-8fd4-99b6124b63ad"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a category to indicate whether the customer account is standard or preferred.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "accountcategorycode"
+                                    },
+                                    "accountclassificationcode": {
+                                      "type": "integer",
+                                      "title": "Classification",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "1344497c-e863-48d4-ab7c-2c068aacd5c6"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a classification code to indicate the potential value of the customer account based on the projected return on investment, cooperation level, sales cycle length or other criteria.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "accountclassificationcode"
+                                    },
+                                    "_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Created By (Delegate) (Type)",
+                                      "description": "Shows who created the record on behalf of another user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_createdonbehalfby_value": {
+                                      "type": "string",
+                                      "title": "Created By (Delegate) (Value)",
+                                      "description": "Shows who created the record on behalf of another user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdonbehalfby_value"
+                                    },
+                                    "_createdbyexternalparty_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Created By (External Party) (Type)",
+                                      "description": "Shows the external party who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdbyexternalparty_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_createdbyexternalparty_value": {
+                                      "type": "string",
+                                      "title": "Created By (External Party) (Value)",
+                                      "description": "Shows the external party who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdbyexternalparty_value"
+                                    },
+                                    "adx_createdbyipaddress": {
+                                      "type": "string",
+                                      "title": "Created By (IP Address)",
+                                      "description": "",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "adx_createdbyipaddress"
+                                    },
+                                    "_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Created By (Type)",
+                                      "description": "Shows who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "adx_createdbyusername": {
+                                      "type": "string",
+                                      "title": "Created By (User Name)",
+                                      "description": "",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "adx_createdbyusername"
+                                    },
+                                    "_createdby_value": {
+                                      "type": "string",
+                                      "title": "Created By (Value)",
+                                      "description": "Shows who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdby_value"
+                                    },
+                                    "createdon": {
+                                      "type": "string",
+                                      "title": "Created On",
+                                      "format": "date-time",
+                                      "description": "Shows the date and time when the record was created. The date and time are displayed in the time zone selected in Microsoft Dynamics 365 options.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "createdon"
+                                    },
+                                    "creditonhold": {
+                                      "type": "boolean",
+                                      "title": "Credit Hold",
+                                      "description": "Select whether the credit for the account is on hold. This is a useful reference while addressing the invoice and accounting issues with the customer.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "creditonhold"
+                                    },
+                                    "creditlimit": {
+                                      "type": "number",
+                                      "title": "Credit Limit",
+                                      "format": "currency",
+                                      "description": "Type the credit limit of the account. This is a useful reference when you address invoice and accounting issues with the customer.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "creditlimit"
+                                    },
+                                    "creditlimit_base": {
+                                      "type": "number",
+                                      "title": "Credit Limit (Base)",
+                                      "format": "currency",
+                                      "description": "Shows the credit limit converted to the system's default base currency for reporting purposes.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "creditlimit_base"
+                                    },
+                                    "_transactioncurrencyid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Currency (Type)",
+                                      "description": "Choose the local currency for the record to make sure budgets are reported in the correct currency.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_transactioncurrencyid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_transactioncurrencyid_value": {
+                                      "type": "string",
+                                      "title": "Currency (Value)",
+                                      "description": "Choose the local currency for the record to make sure budgets are reported in the correct currency.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_transactioncurrencyid_value"
+                                    },
+                                    "customersizecode": {
+                                      "type": "integer",
+                                      "title": "Customer Size",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "9c6b1499-24b3-4f63-a8c2-4b263ae49ac9"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the size category or range of the account for segmentation and reporting purposes.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "customersizecode"
+                                    },
+                                    "entityimage": {
+                                      "type": "string",
+                                      "title": "Default Image",
+                                      "description": "Shows the default image for the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "entityimage"
+                                    },
+                                    "description": {
+                                      "type": "string",
+                                      "title": "Description",
+                                      "description": "Type additional information to describe the account, such as an excerpt from the company's website.",
+                                      "maxLength": 2000,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "description"
+                                    },
+                                    "donotbulkemail": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Bulk Emails",
+                                      "description": "Select whether the account allows bulk email sent through campaigns. If Do Not Allow is selected, the account can be added to marketing lists, but is excluded from email.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotbulkemail"
+                                    },
+                                    "donotbulkpostalmail": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Bulk Mails",
+                                      "description": "Select whether the account allows bulk postal mail sent through marketing campaigns or quick campaigns. If Do Not Allow is selected, the account can be added to marketing lists, but will be excluded from the postal mail.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotbulkpostalmail"
+                                    },
+                                    "donotemail": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Emails",
+                                      "description": "Select whether the account allows direct email sent from Microsoft Dynamics 365.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotemail"
+                                    },
+                                    "donotfax": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Faxes",
+                                      "description": "Select whether the account allows faxes. If Do Not Allow is selected, the account will be excluded from fax activities distributed in marketing campaigns.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotfax"
+                                    },
+                                    "donotpostalmail": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Mails",
+                                      "description": "Select whether the account allows direct mail. If Do Not Allow is selected, the account will be excluded from letter activities distributed in marketing campaigns.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotpostalmail"
+                                    },
+                                    "donotphone": {
+                                      "type": "boolean",
+                                      "title": "Do not allow Phone Calls",
+                                      "description": "Select whether the account allows phone calls. If Do Not Allow is selected, the account will be excluded from phone call activities distributed in marketing campaigns.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotphone"
+                                    },
+                                    "emailaddress1": {
+                                      "type": "string",
+                                      "title": "Email",
+                                      "description": "Type the primary email address for the account.",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "emailaddress1"
+                                    },
+                                    "emailaddress2": {
+                                      "type": "string",
+                                      "title": "Email Address 2",
+                                      "description": "Type the secondary email address for the account.",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "emailaddress2"
+                                    },
+                                    "emailaddress3": {
+                                      "type": "string",
+                                      "title": "Email Address 3",
+                                      "description": "Type an alternate email address for the account.",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "emailaddress3"
+                                    },
+                                    "entityimageid": {
+                                      "type": "string",
+                                      "title": "Entity Image Id",
+                                      "format": "guid",
+                                      "description": "For internal use only.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "entityimageid"
+                                    },
+                                    "exchangerate": {
+                                      "type": "number",
+                                      "title": "Exchange Rate",
+                                      "format": "double",
+                                      "description": "Shows the conversion rate of the record's currency. The exchange rate is used to convert all money fields in the record from the local currency to the system's default currency.",
+                                      "maximum": 100000000000,
+                                      "minimum": 1E-12,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "exchangerate"
+                                    },
+                                    "fax": {
+                                      "type": "string",
+                                      "title": "Fax",
+                                      "description": "Type the fax number for the account.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "fax"
+                                    },
+                                    "followemail": {
+                                      "type": "boolean",
+                                      "title": "Follow Email Activity",
+                                      "description": "Information about whether to allow following email activity like opens, attachment views and link clicks for emails sent to the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "followemail"
+                                    },
+                                    "ftpsiteurl": {
+                                      "type": "string",
+                                      "title": "FTP Site",
+                                      "description": "Type the URL for the account's FTP site to enable users to access data and share documents.",
+                                      "maxLength": 200,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "ftpsiteurl"
+                                    },
+                                    "importsequencenumber": {
+                                      "type": "integer",
+                                      "title": "Import Sequence Number",
+                                      "format": "int32",
+                                      "description": "Unique identifier of the data import or data migration that created this record.",
+                                      "maximum": 2147483647,
+                                      "minimum": -2147483648,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "importsequencenumber"
+                                    },
+                                    "industrycode": {
+                                      "type": "integer",
+                                      "title": "Industry",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "ae00233e-70c0-4a1f-803f-03ff723e5440"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the account's primary industry for use in marketing segmentation and demographic analysis.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "industrycode"
+                                    },
+                                    "lastusedincampaign": {
+                                      "type": "string",
+                                      "title": "Last Date Included in Campaign",
+                                      "format": "date-time",
+                                      "description": "Shows the date when the account was last included in a marketing campaign or quick campaign.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "lastusedincampaign"
+                                    },
+                                    "lastonholdtime": {
+                                      "type": "string",
+                                      "title": "Last On Hold Time",
+                                      "format": "date-time",
+                                      "description": "Contains the date and time stamp of the last on hold time.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "lastonholdtime"
+                                    },
+                                    "_slainvokedid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Last SLA applied (Type)",
+                                      "description": "Last SLA that was applied to this case. This field is for internal use only.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_slainvokedid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_slainvokedid_value": {
+                                      "type": "string",
+                                      "title": "Last SLA applied (Value)",
+                                      "description": "Last SLA that was applied to this case. This field is for internal use only.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_slainvokedid_value"
+                                    },
+                                    "telephone1": {
+                                      "type": "string",
+                                      "title": "Main Phone",
+                                      "description": "Type the main phone number for this account.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "telephone1"
+                                    },
+                                    "_msa_managingpartnerid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Managing Partner (Type)",
+                                      "description": "Unique identifier for Account associated with Account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_msa_managingpartnerid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_msa_managingpartnerid_value": {
+                                      "type": "string",
+                                      "title": "Managing Partner (Value)",
+                                      "description": "Unique identifier for Account associated with Account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_msa_managingpartnerid_value"
+                                    },
+                                    "marketcap": {
+                                      "type": "number",
+                                      "title": "Market Capitalization",
+                                      "format": "currency",
+                                      "description": "Type the market capitalization of the account to identify the company's equity, used as an indicator in financial performance analysis.",
+                                      "maximum": 100000000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "marketcap"
+                                    },
+                                    "marketcap_base": {
+                                      "type": "number",
+                                      "title": "Market Capitalization (Base)",
+                                      "format": "currency",
+                                      "description": "Shows the market capitalization converted to the system's default base currency.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "marketcap_base"
+                                    },
+                                    "marketingonly": {
+                                      "type": "boolean",
+                                      "title": "Marketing Only",
+                                      "description": "Whether is only for marketing",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "marketingonly"
+                                    },
+                                    "_masterid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Master ID (Type)",
+                                      "description": "Shows the master account that the account was merged with.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_masterid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_masterid_value": {
+                                      "type": "string",
+                                      "title": "Master ID (Value)",
+                                      "description": "Shows the master account that the account was merged with.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_masterid_value"
+                                    },
+                                    "merged": {
+                                      "type": "boolean",
+                                      "title": "Merged",
+                                      "description": "Shows whether the account has been merged with another account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "merged"
+                                    },
+                                    "_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Modified By (Delegate) (Type)",
+                                      "description": "Shows who created the record on behalf of another user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_modifiedonbehalfby_value": {
+                                      "type": "string",
+                                      "title": "Modified By (Delegate) (Value)",
+                                      "description": "Shows who created the record on behalf of another user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedonbehalfby_value"
+                                    },
+                                    "_modifiedbyexternalparty_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Modified By (External Party) (Type)",
+                                      "description": "Shows the external party who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedbyexternalparty_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_modifiedbyexternalparty_value": {
+                                      "type": "string",
+                                      "title": "Modified By (External Party) (Value)",
+                                      "description": "Shows the external party who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedbyexternalparty_value"
+                                    },
+                                    "adx_modifiedbyipaddress": {
+                                      "type": "string",
+                                      "title": "Modified By (IP Address)",
+                                      "description": "",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "adx_modifiedbyipaddress"
+                                    },
+                                    "_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Modified By (Type)",
+                                      "description": "Shows who last updated the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "adx_modifiedbyusername": {
+                                      "type": "string",
+                                      "title": "Modified By (User Name)",
+                                      "description": "",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "adx_modifiedbyusername"
+                                    },
+                                    "_modifiedby_value": {
+                                      "type": "string",
+                                      "title": "Modified By (Value)",
+                                      "description": "Shows who last updated the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedby_value"
+                                    },
+                                    "modifiedon": {
+                                      "type": "string",
+                                      "title": "Modified On",
+                                      "format": "date-time",
+                                      "description": "Shows the date and time when the record was last updated. The date and time are displayed in the time zone selected in Microsoft Dynamics 365 options.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "modifiedon"
+                                    },
+                                    "numberofemployees": {
+                                      "type": "integer",
+                                      "title": "Number of Employees",
+                                      "format": "int32",
+                                      "description": "Type the number of employees that work at the account for use in marketing segmentation and demographic analysis.",
+                                      "maximum": 1000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "numberofemployees"
+                                    },
+                                    "@odata.id": {
+                                      "type": "string",
+                                      "title": "OData Id",
+                                      "description": "OData row id",
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "@odata.id"
+                                    },
+                                    "onholdtime": {
+                                      "type": "integer",
+                                      "title": "On Hold Time (Minutes)",
+                                      "format": "int32",
+                                      "description": "Shows how long, in minutes, that the record was on hold.",
+                                      "maximum": 2147483647,
+                                      "minimum": -2147483648,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "onholdtime"
+                                    },
+                                    "telephone2": {
+                                      "type": "string",
+                                      "title": "Other Phone",
+                                      "description": "Type a second phone number for this account.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "telephone2"
+                                    },
+                                    "_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owner (Type)",
+                                      "description": "Enter the user or team who is assigned to manage the record. This field is updated every time the record is assigned to a different user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_ownerid_value": {
+                                      "type": "string",
+                                      "title": "Owner (Value)",
+                                      "description": "Enter the user or team who is assigned to manage the record. This field is updated every time the record is assigned to a different user.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_ownerid_value"
+                                    },
+                                    "ownershipcode": {
+                                      "type": "integer",
+                                      "title": "Ownership",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "7be79e9c-1a22-45b2-b09f-1e37cba95bfa"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the account's ownership structure, such as public or private.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "ownershipcode"
+                                    },
+                                    "_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning Business Unit (Type)",
+                                      "description": "Shows the business unit that the record owner belongs to.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owningbusinessunit_value": {
+                                      "type": "string",
+                                      "title": "Owning Business Unit (Value)",
+                                      "description": "Shows the business unit that the record owner belongs to.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningbusinessunit_value"
+                                    },
+                                    "_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning Team (Type)",
+                                      "description": "Unique identifier of the team who owns the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owningteam_value": {
+                                      "type": "string",
+                                      "title": "Owning Team (Value)",
+                                      "description": "Unique identifier of the team who owns the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningteam_value"
+                                    },
+                                    "_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning User (Type)",
+                                      "description": "Unique identifier of the user who owns the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owninguser_value": {
+                                      "type": "string",
+                                      "title": "Owning User (Value)",
+                                      "description": "Unique identifier of the user who owns the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owninguser_value"
+                                    },
+                                    "_parentaccountid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Parent Account (Type)",
+                                      "description": "Choose the parent account associated with this account to show parent and child businesses in reporting and analytics.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_parentaccountid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_parentaccountid_value": {
+                                      "type": "string",
+                                      "title": "Parent Account (Value)",
+                                      "description": "Choose the parent account associated with this account to show parent and child businesses in reporting and analytics.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_parentaccountid_value"
+                                    },
+                                    "participatesinworkflow": {
+                                      "type": "boolean",
+                                      "title": "Participates in Workflow",
+                                      "description": "For system use only. Legacy Microsoft Dynamics CRM 3.0 workflow data.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "participatesinworkflow"
+                                    },
+                                    "paymenttermscode": {
+                                      "type": "integer",
+                                      "title": "Payment Terms",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "94afe94b-4ca6-4d62-9585-ab4670012dfb"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the payment terms to indicate when the customer needs to pay the total amount.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "paymenttermscode"
+                                    },
+                                    "preferredappointmentdaycode": {
+                                      "type": "integer",
+                                      "title": "Preferred Day",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "5967e7cc-afbb-4c10-bf7e-e7ef430c52be"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the preferred day of the week for service appointments.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "preferredappointmentdaycode"
+                                    },
+                                    "preferredcontactmethodcode": {
+                                      "type": "integer",
+                                      "title": "Preferred Method of Contact",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "cc5719c0-4fcd-44d3-b1ff-ad77073344e2"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the preferred method of contact.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "preferredcontactmethodcode"
+                                    },
+                                    "preferredappointmenttimecode": {
+                                      "type": "integer",
+                                      "title": "Preferred Time",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "80ed630f-d6f9-4fa4-96b1-e1b17522015d"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the preferred time of day for service appointments.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "preferredappointmenttimecode"
+                                    },
+                                    "_preferredsystemuserid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Preferred User (Type)",
+                                      "description": "Choose the preferred service representative for reference when you schedule service activities for the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_preferredsystemuserid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_preferredsystemuserid_value": {
+                                      "type": "string",
+                                      "title": "Preferred User (Value)",
+                                      "description": "Choose the preferred service representative for reference when you schedule service activities for the account.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_preferredsystemuserid_value"
+                                    },
+                                    "_primarycontactid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Primary Contact (Type)",
+                                      "description": "Choose the primary contact for the account to provide quick access to contact details.",
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "_primarycontactid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_primarycontactid_value": {
+                                      "type": "string",
+                                      "title": "Primary Contact (Value)",
+                                      "description": "Choose the primary contact for the account to provide quick access to contact details.",
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "_primarycontactid_value"
+                                    },
+                                    "primarysatoriid": {
+                                      "type": "string",
+                                      "title": "Primary Satori ID",
+                                      "description": "Primary Satori ID for Account",
+                                      "maxLength": 200,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "primarysatoriid"
+                                    },
+                                    "primarytwitterid": {
+                                      "type": "string",
+                                      "title": "Primary Twitter ID",
+                                      "description": "Primary Twitter ID for Account",
+                                      "maxLength": 128,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "primarytwitterid"
+                                    },
+                                    "processid": {
+                                      "type": "string",
+                                      "title": "Process",
+                                      "format": "guid",
+                                      "description": "Shows the ID of the process.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "processid"
+                                    },
+                                    "overriddencreatedon": {
+                                      "type": "string",
+                                      "title": "Record Created On",
+                                      "format": "date-time",
+                                      "description": "Date and time that the record was migrated.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "overriddencreatedon"
+                                    },
+                                    "customertypecode": {
+                                      "type": "integer",
+                                      "title": "Relationship Type",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "4e33af09-ba43-4365-a747-c7e4f9992172"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the category that best describes the relationship between the account and your organization.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "customertypecode"
+                                    },
+                                    "donotsendmm": {
+                                      "type": "boolean",
+                                      "title": "Send Marketing Materials",
+                                      "description": "Select whether the account accepts marketing materials, such as brochures or catalogs.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "donotsendmm"
+                                    },
+                                    "sharesoutstanding": {
+                                      "type": "integer",
+                                      "title": "Shares Outstanding",
+                                      "format": "int32",
+                                      "description": "Type the number of shares available to the public for the account. This number is used as an indicator in financial performance analysis.",
+                                      "maximum": 1000000000,
+                                      "minimum": 0,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "sharesoutstanding"
+                                    },
+                                    "shippingmethodcode": {
+                                      "type": "integer",
+                                      "title": "Shipping Method",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "cf1bf1d3-9c27-4f72-af83-7f96f56ecd14"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a shipping method for deliveries sent to the account's address to designate the preferred carrier or other delivery option.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "shippingmethodcode"
+                                    },
+                                    "sic": {
+                                      "type": "string",
+                                      "title": "SIC Code",
+                                      "description": "Type the Standard Industrial Classification (SIC) code that indicates the account's primary industry of business, for use in marketing segmentation and demographic analysis.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "sic"
+                                    },
+                                    "_slaid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "SLA (Type)",
+                                      "description": "Choose the service level agreement (SLA) that you want to apply to the Account record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_slaid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_slaid_value": {
+                                      "type": "string",
+                                      "title": "SLA (Value)",
+                                      "description": "Choose the service level agreement (SLA) that you want to apply to the Account record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_slaid_value"
+                                    },
+                                    "statecode": {
+                                      "type": "integer",
+                                      "title": "Status",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "27f3c67a-f274-4034-9f0f-5d708bcd78f7"
+                                          },
+                                          "type": {
+                                            "value": "State"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Shows whether the account is active or inactive. Inactive accounts are read-only and can't be edited unless they are reactivated.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "statecode"
+                                    },
+                                    "statuscode": {
+                                      "type": "integer",
+                                      "title": "Status Reason",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "f99371c3-b1e1-4645-b2c3-c3db0f59ecf0"
+                                          },
+                                          "type": {
+                                            "value": "Status"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select the account's status.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "statuscode"
+                                    },
+                                    "stockexchange": {
+                                      "type": "string",
+                                      "title": "Stock Exchange",
+                                      "description": "Type the stock exchange at which the account is listed to track their stock and financial performance of the company.",
+                                      "maxLength": 20,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "stockexchange"
+                                    },
+                                    "telephone3": {
+                                      "type": "string",
+                                      "title": "Telephone 3",
+                                      "description": "Type a third phone number for this account.",
+                                      "maxLength": 50,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "telephone3"
+                                    },
+                                    "territorycode": {
+                                      "type": "integer",
+                                      "title": "Territory Code",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "204767ee-9219-458d-a78e-c0295e724fab"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Select a region or territory for the account for use in segmentation and analysis.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "territorycode"
+                                    },
+                                    "tickersymbol": {
+                                      "type": "string",
+                                      "title": "Ticker Symbol",
+                                      "description": "Type the stock exchange symbol for the account to track financial performance of the company. You can click the code entered in this field to access the latest trading information from MSN Money.",
+                                      "maxLength": 10,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "tickersymbol"
+                                    },
+                                    "timespentbymeonemailandmeetings": {
+                                      "type": "string",
+                                      "title": "Time Spent by me",
+                                      "description": "Total time spent for emails (read and write) and meetings by me in relation to account record.",
+                                      "maxLength": 1250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "timespentbymeonemailandmeetings"
+                                    },
+                                    "timezoneruleversionnumber": {
+                                      "type": "integer",
+                                      "title": "Time Zone Rule Version Number",
+                                      "format": "int32",
+                                      "description": "For internal use only.",
+                                      "maximum": 2147483647,
+                                      "minimum": -1,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "timezoneruleversionnumber"
+                                    },
+                                    "utcconversiontimezonecode": {
+                                      "type": "integer",
+                                      "title": "UTC Conversion Time Zone Code",
+                                      "format": "int32",
+                                      "description": "Time zone code that was in use when the record was created.",
+                                      "maximum": 2147483647,
+                                      "minimum": -1,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "utcconversiontimezonecode"
+                                    },
+                                    "versionnumber": {
+                                      "type": "integer",
+                                      "title": "Version Number",
+                                      "format": "int64",
+                                      "description": "Version number of the account.",
+                                      "maximum": 9223372036854776000,
+                                      "minimum": -9223372036854776000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "versionnumber"
+                                    },
+                                    "websiteurl": {
+                                      "type": "string",
+                                      "title": "Website",
+                                      "description": "Type the account's website URL to get quick details about the company profile.",
+                                      "maxLength": 200,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "websiteurl"
+                                    },
+                                    "yominame": {
+                                      "type": "string",
+                                      "title": "Yomi Account Name",
+                                      "description": "Type the phonetic spelling of the company name, if specified in Japanese, to make sure the name is pronounced correctly in phone calls and other communications.",
+                                      "maxLength": 160,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "yominame"
+                                    }
+                                  },
+                                  "required": []
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e",
+                    "name": "List rows for Service Requests",
+                    "type": "connector",
+                    "version": 1,
+                    "position": {
+                      "x": 669.32455548853568,
+                      "y": -381.80249423039658
+                    },
+                    "data": {
+                      "config": {
+                        "apiName": "shared_commondataserviceforapps",
+                        "displayName": "Microsoft Dataverse",
+                        "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png",
+                        "brandColor": "",
+                        "operationName": "ListRecords",
+                        "operationType": "OpenApiConnection",
+                        "parametersSchema": {
+                          "type": "object",
+                          "properties": {
+                            "x-ms-odata-metadata-full": {
+                              "type": "boolean",
+                              "title": "Return Full Metadata",
+                              "description": "The header parameter to customer to opt-in returning full odata metadata in response.",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "x-ms-odata-metadata-full"
+                            },
+                            "entityName": {
+                              "type": "string",
+                              "title": "Table name",
+                              "x-ms-dynamic-list": {
+                                "operationId": "GetEntities",
+                                "parameters": {},
+                                "itemsPath": "value",
+                                "itemValuePath": "EntitySetName",
+                                "itemTitlePath": "DisplayCollectionName/UserLocalizedLabel/Label"
+                              },
+                              "description": "Choose a table",
+                              "minLength": 1,
+                              "x-ms-property-name-alias": "entityName"
+                            },
+                            "$select": {
+                              "type": "string",
+                              "title": "Select columns",
+                              "description": "Enter a comma-separated list of column unique names to limit which columns are listed",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$select"
+                            },
+                            "$filter": {
+                              "type": "string",
+                              "title": "Filter rows",
+                              "description": "Enter an OData style filter expression to limit which rows are listed",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$filter"
+                            },
+                            "$orderby": {
+                              "type": "string",
+                              "title": "Sort By",
+                              "description": "Columns to sort by in OData orderBy style (excluding lookups)",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$orderby"
+                            },
+                            "$expand": {
+                              "type": "string",
+                              "title": "Expand Query",
+                              "description": "Enter an Odata style expand query to list related rows",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "$expand"
+                            },
+                            "fetchXml": {
+                              "type": "string",
+                              "title": "Fetch Xml Query",
+                              "description": "Enter a Fetch XML query for advanced customization",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "fetchXml"
+                            },
+                            "$top": {
+                              "type": "integer",
+                              "title": "Row count",
+                              "format": "int32",
+                              "description": "Enter the number of rows to be listed (default = 5000)",
+                              "x-ms-visibility": "important",
+                              "x-ms-property-name-alias": "$top"
+                            },
+                            "$skiptoken": {
+                              "type": "string",
+                              "title": "Skip token",
+                              "description": "Enter the skip token obtained from a previous run to list rows from the next page",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "$skiptoken"
+                            },
+                            "partitionId": {
+                              "type": "string",
+                              "title": "Partition ID",
+                              "description": "An option to specify the partitionId while retrieving data for NoSQL tables",
+                              "x-ms-visibility": "advanced",
+                              "x-ms-property-name-alias": "partitionId"
+                            }
+                          },
+                          "required": [
+                            "entityName"
+                          ]
+                        },
+                        "connectionName": "shared_commondataserviceforapps",
+                        "parameters": {
+                          "entityName": "kn_servicerequests",
+                          "$filter": "_kn_customeraccount_value eq @{outputs('builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991')}"
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "stageid": {
+                                      "type": "string",
+                                      "title": "(Deprecated) Stage Id",
+                                      "format": "guid",
+                                      "description": "Contains the id of the stage where the entity is located.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "stageid"
+                                    },
+                                    "traversedpath": {
+                                      "type": "string",
+                                      "title": "(Deprecated) Traversed Path",
+                                      "description": "A comma separated list of string values representing the unique identifiers of stages in a Business Process Flow Instance in the order that they occur.",
+                                      "maxLength": 1250,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "traversedpath"
+                                    },
+                                    "kn_approvalnotes": {
+                                      "type": "string",
+                                      "title": "Approval Notes",
+                                      "description": "Filled by the approval flow",
+                                      "maxLength": 2000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_approvalnotes"
+                                    },
+                                    "_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Created By (Delegate) (Type)",
+                                      "description": "Unique identifier of the delegate user who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_createdonbehalfby_value": {
+                                      "type": "string",
+                                      "title": "Created By (Delegate) (Value)",
+                                      "description": "Unique identifier of the delegate user who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdonbehalfby_value"
+                                    },
+                                    "_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Created By (Type)",
+                                      "description": "Unique identifier of the user who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_createdby_value": {
+                                      "type": "string",
+                                      "title": "Created By (Value)",
+                                      "description": "Unique identifier of the user who created the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_createdby_value"
+                                    },
+                                    "createdon": {
+                                      "type": "string",
+                                      "title": "Created On",
+                                      "format": "date-time",
+                                      "description": "Date and time when the record was created.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "createdon"
+                                    },
+                                    "_transactioncurrencyid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Currency (Type)",
+                                      "description": "Unique identifier of the currency associated with the entity.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_transactioncurrencyid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_transactioncurrencyid_value": {
+                                      "type": "string",
+                                      "title": "Currency (Value)",
+                                      "description": "Unique identifier of the currency associated with the entity.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_transactioncurrencyid_value"
+                                    },
+                                    "_kn_customeraccount_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Customer Account (Type)",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_kn_customeraccount_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_kn_customeraccount_value": {
+                                      "type": "string",
+                                      "title": "Customer Account (Value)",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_kn_customeraccount_value"
+                                    },
+                                    "_kn_customercontact_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Customer Contact (Type)",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_kn_customercontact_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_kn_customercontact_value": {
+                                      "type": "string",
+                                      "title": "Customer Contact (Value)",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_kn_customercontact_value"
+                                    },
+                                    "kn_description": {
+                                      "type": "string",
+                                      "title": "Description",
+                                      "description": "",
+                                      "maxLength": 2000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_description"
+                                    },
+                                    "kn_estimatedvalue": {
+                                      "type": "number",
+                                      "title": "Estimated Value",
+                                      "format": "currency",
+                                      "description": "Dollar value of the request",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_estimatedvalue"
+                                    },
+                                    "kn_estimatedvalue_base": {
+                                      "type": "number",
+                                      "title": "Estimated Value (Base)",
+                                      "format": "currency",
+                                      "description": "Value of the Estimated Value in base currency.",
+                                      "maximum": 922337203685477,
+                                      "minimum": -922337203685477,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_estimatedvalue_base"
+                                    },
+                                    "exchangerate": {
+                                      "type": "number",
+                                      "title": "Exchange Rate",
+                                      "format": "double",
+                                      "description": "Exchange rate for the currency associated with the entity with respect to the base currency.",
+                                      "maximum": 100000000000,
+                                      "minimum": 1E-10,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "exchangerate"
+                                    },
+                                    "importsequencenumber": {
+                                      "type": "integer",
+                                      "title": "Import Sequence Number",
+                                      "format": "int32",
+                                      "description": "Sequence number of the import that created this record.",
+                                      "maximum": 2147483647,
+                                      "minimum": -2147483648,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "importsequencenumber"
+                                    },
+                                    "_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Modified By (Delegate) (Type)",
+                                      "description": "Unique identifier of the delegate user who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedonbehalfby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_modifiedonbehalfby_value": {
+                                      "type": "string",
+                                      "title": "Modified By (Delegate) (Value)",
+                                      "description": "Unique identifier of the delegate user who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedonbehalfby_value"
+                                    },
+                                    "_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Modified By (Type)",
+                                      "description": "Unique identifier of the user who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedby_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_modifiedby_value": {
+                                      "type": "string",
+                                      "title": "Modified By (Value)",
+                                      "description": "Unique identifier of the user who modified the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_modifiedby_value"
+                                    },
+                                    "modifiedon": {
+                                      "type": "string",
+                                      "title": "Modified On",
+                                      "format": "date-time",
+                                      "description": "Date and time when the record was modified.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "modifiedon"
+                                    },
+                                    "kn_name": {
+                                      "type": "string",
+                                      "title": "Name",
+                                      "description": "",
+                                      "maxLength": 850,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "kn_name"
+                                    },
+                                    "@odata.id": {
+                                      "type": "string",
+                                      "title": "OData Id",
+                                      "description": "OData row id",
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "@odata.id"
+                                    },
+                                    "_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owner (Type)",
+                                      "description": "Owner Id",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_ownerid_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_ownerid_value": {
+                                      "type": "string",
+                                      "title": "Owner (Value)",
+                                      "description": "Owner Id",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_ownerid_value"
+                                    },
+                                    "_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning Business Unit (Type)",
+                                      "description": "Unique identifier for the business unit that owns the record",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningbusinessunit_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owningbusinessunit_value": {
+                                      "type": "string",
+                                      "title": "Owning Business Unit (Value)",
+                                      "description": "Unique identifier for the business unit that owns the record",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningbusinessunit_value"
+                                    },
+                                    "_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning Team (Type)",
+                                      "description": "Unique identifier for the team that owns the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningteam_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owningteam_value": {
+                                      "type": "string",
+                                      "title": "Owning Team (Value)",
+                                      "description": "Unique identifier for the team that owns the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owningteam_value"
+                                    },
+                                    "_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname": {
+                                      "type": "string",
+                                      "title": "Owning User (Type)",
+                                      "description": "Unique identifier for the user that owns the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owninguser_value@Microsoft.Dynamics.CRM.lookuplogicalname"
+                                    },
+                                    "_owninguser_value": {
+                                      "type": "string",
+                                      "title": "Owning User (Value)",
+                                      "description": "Unique identifier for the user that owns the record.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "_owninguser_value"
+                                    },
+                                    "processid": {
+                                      "type": "string",
+                                      "title": "Process Id",
+                                      "format": "guid",
+                                      "description": "Contains the id of the process associated with the entity.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "processid"
+                                    },
+                                    "overriddencreatedon": {
+                                      "type": "string",
+                                      "title": "Record Created On",
+                                      "format": "date-time",
+                                      "description": "Date and time that the record was migrated.",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "overriddencreatedon"
+                                    },
+                                    "kn_requeststatus": {
+                                      "type": "integer",
+                                      "title": "Request Status",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "9adf3082-7bf3-f111-84eb-000d3a3b728e"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_requeststatus"
+                                    },
+                                    "kn_requesttitle": {
+                                      "type": "string",
+                                      "title": "Request Title",
+                                      "description": "",
+                                      "maxLength": 100,
+                                      "x-ms-visibility": "important",
+                                      "x-ms-property-name-alias": "kn_requesttitle"
+                                    },
+                                    "kn_requesttype": {
+                                      "type": "integer",
+                                      "title": "Request Type",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "b0b17656-7af3-f111-84eb-000d3a3b728e"
+                                          },
+                                          "type": {
+                                            "value": "Picklist"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_requesttype"
+                                    },
+                                    "kn_servicerequestid": {
+                                      "type": "string",
+                                      "title": "Service Request",
+                                      "format": "guid",
+                                      "description": "Unique identifier for entity instances",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_servicerequestid"
+                                    },
+                                    "statecode": {
+                                      "type": "integer",
+                                      "title": "Status",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "9550fc2a-6a7e-4262-9897-476419194726"
+                                          },
+                                          "type": {
+                                            "value": "State"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Status of the Service Request",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "statecode"
+                                    },
+                                    "statuscode": {
+                                      "type": "integer",
+                                      "title": "Status Reason",
+                                      "x-ms-dynamic-list": {
+                                        "operationId": "GetOptionSetMetadataWithEntitySetName",
+                                        "parameters": {
+                                          "entityName": {
+                                            "parameterReference": "entityName",
+                                            "required": true
+                                          },
+                                          "attributeMetadataId": {
+                                            "value": "67391cc2-632f-45cb-b5b2-72595af248dd"
+                                          },
+                                          "type": {
+                                            "value": "Status"
+                                          }
+                                        },
+                                        "itemsPath": "value",
+                                        "itemValuePath": "value",
+                                        "itemTitlePath": "Label/UserLocalizedLabel/Label"
+                                      },
+                                      "format": "int32",
+                                      "description": "Reason for the status of the Service Request",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "statuscode"
+                                    },
+                                    "kn_submittedon": {
+                                      "type": "string",
+                                      "title": "Submitted On",
+                                      "format": "date-time",
+                                      "description": "",
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "kn_submittedon"
+                                    },
+                                    "timezoneruleversionnumber": {
+                                      "type": "integer",
+                                      "title": "Time Zone Rule Version Number",
+                                      "format": "int32",
+                                      "description": "For internal use only.",
+                                      "maximum": 2147483647,
+                                      "minimum": -1,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "timezoneruleversionnumber"
+                                    },
+                                    "utcconversiontimezonecode": {
+                                      "type": "integer",
+                                      "title": "UTC Conversion Time Zone Code",
+                                      "format": "int32",
+                                      "description": "Time zone code that was in use when the record was created.",
+                                      "maximum": 2147483647,
+                                      "minimum": -1,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "utcconversiontimezonecode"
+                                    },
+                                    "versionnumber": {
+                                      "type": "integer",
+                                      "title": "Version Number",
+                                      "format": "int64",
+                                      "description": "Version Number",
+                                      "maximum": 9223372036854776000,
+                                      "minimum": -9223372036854776000,
+                                      "x-ms-visibility": "advanced",
+                                      "x-ms-property-name-alias": "versionnumber"
+                                    }
+                                  },
+                                  "required": []
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 266,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd",
+                    "name": "Select",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 983.71824429271885,
+                      "y": -379.9125424844313
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "select",
+                        "operationName": "select",
+                        "displayName": "Select",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff",
+                        "parameters": {
+                          "from": "@body('connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e')?['value']",
+                          "select": {
+                            "Title": "@{item()?['kn_requesttitle']}",
+                            "Status": "@{item()?['kn_requeststatus@OData.Community.Display.V1.FormattedValue']}",
+                            "Value": "@{item()?['kn_estimatedvalue']}"
+                          }
+                        },
+                        "description": "Transform items in an array by selecting and mapping properties.",
+                        "parametersSchema": {
+                          "type": "object",
+                          "required": [
+                            "from",
+                            "select"
+                          ],
+                          "properties": {
+                            "from": {
+                              "type": "array",
+                              "title": "From",
+                              "description": "Array to transform"
+                            },
+                            "select": {
+                              "type": "object",
+                              "title": "Map",
+                              "description": "Property mappings",
+                              "x-ms-editor": "dictionary",
+                              "x-ms-editor-options": {
+                                "valueType": "any"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  },
+                  {
+                    "id": "builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991",
+                    "name": "Account ID",
+                    "type": "builtinFunction",
+                    "version": 1,
+                    "position": {
+                      "x": 329,
+                      "y": -390
+                    },
+                    "data": {
+                      "config": {
+                        "operationId": "composeNew",
+                        "operationName": "composeNew",
+                        "displayName": "Compose",
+                        "category": "providers/Microsoft.ProcessSimple/operationGroups/DataOperation",
+                        "categoryDisplayName": "Data Operations",
+                        "iconUri": "https://logicappsv2resources.blob.core.windows.net/icons/compose.svg",
+                        "brandColor": "#8c6cff",
+                        "parameters": {
+                          "inputs": "@first(outputs('connector-d15283c6-2041-40f6-84d9-3254c83faa5c')?['body/value'])?['accountid']"
+                        },
+                        "description": "Compose outputs from multiple actions into a single output.",
+                        "parametersSchema": {
+                          "type": "object",
+                          "required": [
+                            "inputs"
+                          ],
+                          "properties": {
+                            "inputs": {
+                              "type": "string",
+                              "title": "Inputs",
+                              "description": "Value to compose"
+                            }
+                          }
+                        }
+                      },
+                      "outcomes": [
+                        {
+                          "id": "default",
+                          "label": "Default",
+                          "outcomeSchema": {
+                            "type": "object",
+                            "description": "Function output"
+                          }
+                        }
+                      ]
+                    },
+                    "measured": {
+                      "width": 240,
+                      "height": 66
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "id": "edge-start-3fb39886-ea7e-4ae1-8ed1-1ece2be38e4f-connector-d15283c6-2041-40f6-84d9-3254c83faa5c",
+                    "source": "start-3fb39886-ea7e-4ae1-8ed1-1ece2be38e4f",
+                    "target": "connector-d15283c6-2041-40f6-84d9-3254c83faa5c"
+                  },
+                  {
+                    "id": "edge-builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd-builtinFunction-e8c76c97-0410-4cff-be20-a697081f8bbb",
+                    "source": "builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd",
+                    "target": "builtinFunction-e8c76c97-0410-4cff-be20-a697081f8bbb"
+                  },
+                  {
+                    "id": "edge-connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e-output-builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd-input",
+                    "source": "connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e",
+                    "target": "builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd",
+                    "sourceHandle": "output",
+                    "targetHandle": "input"
+                  },
+                  {
+                    "id": "edge-connector-d15283c6-2041-40f6-84d9-3254c83faa5c-builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991",
+                    "source": "connector-d15283c6-2041-40f6-84d9-3254c83faa5c",
+                    "target": "builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991"
+                  },
+                  {
+                    "id": "edge-builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991-connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e",
+                    "source": "builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991",
+                    "target": "connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e"
+                  }
+                ],
+                "connectionReferences": {
+                  "shared_commondataserviceforapps": {
+                    "api": {
+                      "name": "shared_commondataserviceforapps"
+                    },
+                    "connection": {
+                      "connectionReferenceLogicalName": "kn_sharedcommondataserviceforapps_a2527"
+                    },
+                    "runtimeSource": "invoker",
+                    "connectionName": "shared-commondataser-77ee2984-1d77-441a-9d6e-7e087b5c3b57"
+                  }
+                },
+                "parameters": {
+                  "$authentication": {
+                    "type": "SecureObject",
+                    "defaultValue": {}
+                  },
+                  "$connections": {
+                    "type": "Object",
+                    "defaultValue": {}
+                  }
+                }
+              },
+              "nodeActionMapping": {
+                "connector-d15283c6-2041-40f6-84d9-3254c83faa5c": [
+                  "List_Rows_from_Accounts"
+                ],
+                "builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991": [
+                  "Account_ID"
+                ],
+                "connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e": [
+                  "List_rows_for_Service_Requests"
+                ],
+                "builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd": [
+                  "Select"
+                ],
+                "builtinFunction-e8c76c97-0410-4cff-be20-a697081f8bbb": [
+                  "Respond_to_the_agent"
+                ]
+              },
+              "canvasOrientation": "horizontal"
+            }
+          }
+        }
+      },
+      "actions": {
+        "List_Rows_from_Accounts": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "accounts",
+              "$top": 1,
+              "$filter": "name eq '@{triggerOutputs()?['body/text']}'"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            }
+          },
+          "metadata": {
+            "description": "List Rows from Accounts",
+            "nodeId": "connector-d15283c6-2041-40f6-84d9-3254c83faa5c"
+          }
+        },
+        "Account_ID": {
+          "type": "Compose",
+          "inputs": "@first(outputs('List_Rows_from_Accounts')?['body/value'])?['accountid']",
+          "runAfter": {
+            "List_Rows_from_Accounts": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "description": "Account ID",
+            "nodeId": "builtinFunction-2e980f2d-88c2-49ba-9f36-5f775712f991"
+          }
+        },
+        "List_rows_for_Service_Requests": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "kn_servicerequests",
+              "$filter": "_kn_customeraccount_value eq @{outputs('Account_ID')}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords"
+            }
+          },
+          "runAfter": {
+            "Account_ID": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "description": "List rows for Service Requests",
+            "nodeId": "connector-94ab544f-43f8-4dee-9aaf-764f4b5f058e"
+          }
+        },
+        "Select": {
+          "type": "Select",
+          "inputs": {
+            "from": "@body('List_rows_for_Service_Requests')?['value']",
+            "select": {
+              "Title": "@{item()?['kn_requesttitle']}",
+              "Status": "@{item()?['kn_requeststatus@OData.Community.Display.V1.FormattedValue']}",
+              "Value": "@{item()?['kn_estimatedvalue']}"
+            }
+          },
+          "runAfter": {
+            "List_rows_for_Service_Requests": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "description": "Select",
+            "nodeId": "builtinFunction-b8b215d5-854d-4559-8d2d-dbbf6db780dd"
+          }
+        },
+        "Respond_to_the_agent": {
+          "type": "Response",
+          "kind": "Skills",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "RequestsSummary",
+                  "type": "string",
+                  "x-ms-content-hint": "TEXT",
+                  "x-ms-dynamically-added": true
+                }
+              },
+              "required": [
+                "text"
+              ]
+            },
+            "statusCode": 200,
+            "body": {
+              "text": "@string(body('Select'))"
+            }
+          },
+          "runAfter": {
+            "Select": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "description": "Respond to the agent",
+            "nodeId": "builtinFunction-e8c76c97-0410-4cff-be20-a697081f8bbb"
+          }
+        }
+      },
+      "outputs": {},
+      "metadata": {
+        "telemetryMetadata": {
+          "creationSource": "WorkflowDesigner",
+          "modifiedSources": "WorkflowDesigner"
+        },
+        "defaultToEmbeddedConnections": true
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
