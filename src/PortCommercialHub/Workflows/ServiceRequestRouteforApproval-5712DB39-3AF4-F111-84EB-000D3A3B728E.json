@@ -1,0 +1,228 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "kn_sharedcommondataserviceforapps_a2527"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "kn_sharedapprovals_9e4eb"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Approval Threshold (kn_ApprovalThreshold)": {
+          "defaultValue": 50000,
+          "type": "Int",
+          "metadata": {
+            "schemaName": "kn_ApprovalThreshold"
+          }
+        },
+        "Approver Email (kn_ApproverEmail)": {
+          "defaultValue": "KeertanaNandyala@portdemo.onmicrosoft.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "kn_ApproverEmail",
+            "description": "Your work account email"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "8641d637-8ad2-442c-a2eb-32ca3c7dfe6b"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 1,
+              "subscriptionRequest/entityname": "kn_servicerequest",
+              "subscriptionRequest/scope": 4
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        }
+      },
+      "actions": {
+        "Get_a_row_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "f59071e5-3208-4aad-9e1c-756d9e6b8021"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "GetItem",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "accounts",
+              "recordId": "@triggerOutputs()?['body/_kn_customeraccount_value']"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Update_a_row": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "fcf56356-3588-42f1-8ae7-d0d6a1b41047"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "kn_servicerequests",
+                  "recordId": "@triggerOutputs()?['body/kn_servicerequestid']",
+                  "item/kn_requeststatus": 124030002
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Start_and_wait_for_an_approval": {
+              "runAfter": {
+                "Update_a_row": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "c86afb8f-0074-49b5-a5b9-f7e9d9bfabc9"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                },
+                "parameters": {
+                  "approvalType": "Basic",
+                  "WebhookApprovalCreationInput/title": "Approve service request: @{outputs('Update_a_row')?['body/kn_requesttitle']}",
+                  "WebhookApprovalCreationInput/assignedTo": "@parameters('Approver Email (kn_ApproverEmail)')",
+                  "WebhookApprovalCreationInput/details": "Account name, request type, estimated value and description",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_2": {
+              "actions": {
+                "Update_a_row_2": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "de358d23-bc1e-4395-a06a-079bccbf120d"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "parameters": {
+                      "entityName": "kn_servicerequests",
+                      "recordId": "@outputs('Update_a_row')?['body/kn_servicerequestid']",
+                      "item/kn_approvalnotes": "@first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
+                      "item/kn_requeststatus": 124030003
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Start_and_wait_for_an_approval": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Update_a_row_3": {
+                    "runAfter": {},
+                    "metadata": {
+                      "operationMetadataId": "ae9c8ac9-35a1-4b13-86eb-267a46f2ab72"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "parameters": {
+                        "entityName": "kn_servicerequests",
+                        "recordId": "@outputs('Update_a_row')?['body/kn_servicerequestid']",
+                        "item/kn_approvalnotes": "@first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
+                        "item/kn_requeststatus": 124030004
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "equals": [
+                  "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+                  "Approve"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "24abb1b0-46c1-41a4-8dad-b89ab0e5a7b2"
+              },
+              "type": "If"
+            }
+          },
+          "runAfter": {
+            "Get_a_row_by_ID": [
+              "Succeeded"
+            ]
+          },
+          "expression": {
+            "greater": [
+              "@coalesce(triggerOutputs()?['body/kn_estimatedvalue'], 0)",
+              "@parameters('Approval Threshold (kn_ApprovalThreshold)')"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "a620d1c1-c8fb-4232-9cba-8836598c53dc"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

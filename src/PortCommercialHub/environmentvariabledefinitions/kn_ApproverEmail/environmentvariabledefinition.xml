@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="kn_ApproverEmail">
+  <defaultvalue>KeertanaNandyala@portdemo.onmicrosoft.com</defaultvalue>
+  <description default="Your work account email">
+    <label description="Your work account email" languagecode="1033" />
+  </description>
+  <displayname default="Approver Email">
+    <label description="Approver Email" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>
