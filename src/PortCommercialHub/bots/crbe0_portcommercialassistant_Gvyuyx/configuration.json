@@ -1,0 +1,29 @@
+{
+  "$kind": "BotConfiguration",
+  "settings": {
+    "WorkIqAddedByDefault": false
+  },
+  "recognizer": {
+    "$kind": "CLICopilotRecognizer"
+  },
+  "agentSettings": {
+    "$kind": "AgentSettings",
+    "model": {
+      "$kind": "ModelConfig",
+      "series": "Auto"
+    },
+    "instructions": {
+      "$kind": "Instructions",
+      "segments": [
+        {
+          "$kind": "StaticSegment",
+          "value": "You help Port of Tacoma commercial staff with tenant and customer service requests. You can look up the status of requests for an account, and create new requests. Always confirm the account name, request type, title, description and estimated value before creating a request. Request types are Lease Inquiry, Facility Issue, Billing Question and Other. For general lease and facility policy questions, answer only from the knowledge source, and say you don\u0027t know if the answer isn\u0027t there. Never make up request details or statuses. Keep answers short and clear."
+        }
+      ]
+    },
+    "web": {
+      "$kind": "WebSettings",
+      "enableWebSearch": true
+    }
+  }
+}

@@ -6,7 +6,7 @@
       <LocalizedName description="Port Commercial Hub" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.3</Version>
+    <Version>1.1.0.0</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>KeertanaNandyala</UniqueName>
@@ -83,10 +83,14 @@
       <RootComponent type="1" schemaName="kn_servicerequest" behavior="0" />
       <RootComponent type="1" schemaName="kn_servicerequestprocess" behavior="0" />
       <RootComponent type="29" id="{5712db39-3af4-f111-84eb-000d3a3b728e}" behavior="0" />
+      <RootComponent type="29" id="{8d1f7035-5947-2f8d-b732-2c1eff20fadf}" behavior="0" />
       <RootComponent type="29" id="{919e34cb-f6f3-f111-84eb-000d3a3b728e}" behavior="0" />
+      <RootComponent type="29" id="{a8f32c2e-21ce-3244-ae3f-e9d5ce94c15e}" behavior="0" />
       <RootComponent type="60" id="{ccdd6949-0ef4-f111-84eb-000d3a3b728e}" />
       <RootComponent type="62" schemaName="kn_CommercialHub" behavior="0" />
       <RootComponent type="80" schemaName="kn_CommercialHub" behavior="0" />
+      <RootComponent type="9" schemaName="kn_priority" behavior="0" />
+      <RootComponent type="9" schemaName="kn_prioritycolumn" behavior="0" />
       <RootComponent type="9" schemaName="kn_requeststatus" behavior="0" />
       <RootComponent type="9" schemaName="kn_requesttype" behavior="0" />
     </RootComponents>

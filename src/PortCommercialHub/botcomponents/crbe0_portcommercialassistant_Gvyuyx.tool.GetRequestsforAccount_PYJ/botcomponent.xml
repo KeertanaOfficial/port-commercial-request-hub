@@ -1,0 +1,11 @@
+<botcomponent schemaname="crbe0_portcommercialassistant_Gvyuyx.tool.GetRequestsforAccount_PYJ">
+  <componenttype>9</componenttype>
+  <description>Gets all service requests and their status for a customer account by account name.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Get Requests for Account</name>
+  <parentbotid>
+    <schemaname>crbe0_portcommercialassistant_Gvyuyx</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
