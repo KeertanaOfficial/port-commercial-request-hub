@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{5788fc3a-01f5-f111-84ec-000d3a3b728e}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="kn_name" select="1" icon="1" preview="1">
+        <row name="result" id="kn_servicerequestid">
+          <cell name="kn_requesttitle" width="115" />
+          <cell name="kn_customeraccount" width="146" />
+          <cell name="kn_requesttype" width="117" />
+          <cell name="kn_estimatedvalue" width="132" />
+          <cell name="kn_priority" width="100" />
+          <cell name="kn_requeststatus" width="123" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="kn_servicerequest">
+          <attribute name="kn_servicerequestid" />
+          <filter type="and">
+            <condition attribute="kn_estimatedvalue" operator="gt" value="50000" />
+            <condition attribute="kn_requeststatus" operator="ne" value="124030005" />
+          </filter>
+          <attribute name="kn_requesttitle" />
+          <attribute name="kn_customeraccount" />
+          <attribute name="kn_requesttype" />
+          <attribute name="kn_estimatedvalue" />
+          <attribute name="kn_priority" />
+          <attribute name="kn_requeststatus" />
+          <order attribute="kn_estimatedvalue" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="High Value Requests" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

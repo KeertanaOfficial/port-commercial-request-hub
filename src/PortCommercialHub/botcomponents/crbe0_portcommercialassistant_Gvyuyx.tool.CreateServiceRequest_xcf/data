@@ -1,0 +1,31 @@
+kind: WorkflowTool
+workflowId: 8d1f7035-5947-2f8d-b732-2c1eff20fadf
+toolInputs:
+  - name: text
+    displayName: AccountName
+    description: "The customer account's exact name as it appears in the system. Must be exactly one of: Adventure Works Logistics, Contoso Cold Storage, Fabrikam Manufacturing, Northwind Freight, Tailspin Shipping. If the user gives a partial or unclear name, such as \"Northwind\" or \"Contoso\", suggest the closest match from this list and confirm it with the user before creating the request. If no account matches, list these options and ask the user to choose one."
+
+  - name: text_1
+    displayName: RequestType
+    description: "The type of request. Must be exactly one of: Lease Inquiry, Facility Issue, Billing Question, Other. Choose the one that best fits the user's description, and confirm it with the user."
+
+  - name: text_2
+    displayName: Title
+    description: A short summary of the request, under 10 words, for example "Forklift charging station failed at Pier 4".
+
+  - name: text_3
+    displayName: Description
+    description: "The full details of the request in the user's words: what happened, where, and any dates or reference numbers they mention."
+
+  - name: number
+    displayName: EstimatedValue
+    description: "The estimated dollar value as a number only, with no dollar sign or commas, for example 90000. Use 0 if the request has no cost, such as a billing question. Never guess: ask the user if they didn't give a value."
+
+toolOutputs:
+  - name: text
+    displayName: Text
+
+connectionProperties:
+  $kind: ConnectionProperties
+  diagnostics:
+  mode: Invoker

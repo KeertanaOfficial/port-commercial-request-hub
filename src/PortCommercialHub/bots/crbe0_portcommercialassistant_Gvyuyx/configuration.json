@@ -23,7 +23,7 @@
     },
     "web": {
       "$kind": "WebSettings",
-      "enableWebSearch": true
+      "enableWebSearch": false
     }
   }
 }

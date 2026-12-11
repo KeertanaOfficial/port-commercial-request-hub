@@ -68,6 +68,14 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{db360c23-7133-4ad6-b9d3-22d9b847049f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Lease End Date" languagecode="1033" />
+                        </labels>
+                        <control id="kn_leaseenddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="kn_leaseenddate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{216b8955-9313-4a7d-b277-a0c66b078582}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Description" languagecode="1033" />
