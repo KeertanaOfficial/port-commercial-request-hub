@@ -1,4 +1,7 @@
 <botcomponent_workflowset>
+  <botcomponent_workflow botcomponentid.schemaname="crbe0_portcommercialassistant_Gvyuyx.tool.CreateServiceRequest_xcf" workflowid.workflowid="8d1f7035-5947-2f8d-b732-2c1eff20fadf">
+    <iscustomizable>1</iscustomizable>
+  </botcomponent_workflow>
   <botcomponent_workflow botcomponentid.schemaname="crbe0_portcommercialassistant_Gvyuyx.tool.GetRequestsforAccount_PYJ" workflowid.workflowid="a8f32c2e-21ce-3244-ae3f-e9d5ce94c15e">
     <iscustomizable>1</iscustomizable>
   </botcomponent_workflow>

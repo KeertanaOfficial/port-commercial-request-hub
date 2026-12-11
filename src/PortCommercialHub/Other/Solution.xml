@@ -5,8 +5,10 @@
     <LocalizedNames>
       <LocalizedName description="Port Commercial Hub" languagecode="1033" />
     </LocalizedNames>
-    <Descriptions />
-    <Version>1.1.0.0</Version>
+    <Descriptions>
+      <Description description="Adding a Lease End date column" languagecode="1033" />
+    </Descriptions>
+    <Version>1.2.0.0</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>KeertanaNandyala</UniqueName>

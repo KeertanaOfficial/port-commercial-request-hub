@@ -1,0 +1,11 @@
+<botcomponent schemaname="crbe0_portcommercialassistant_Gvyuyx.tool.CreateServiceRequest_xcf">
+  <componenttype>9</componenttype>
+  <description>Creates a new service request for a customer account. Use only after the user has confirmed the account name, request type, title, description and estimated value. When asking for an account name, list the available accounts: Adventure Works Logistics, Contoso Cold Storage, Fabrikam Manufacturing, Northwind Freight, Tailspin Shipping.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Create Service Request</name>
+  <parentbotid>
+    <schemaname>crbe0_portcommercialassistant_Gvyuyx</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>
