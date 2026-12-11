@@ -60,6 +60,14 @@
                       </cell>
                     </row>
                     <row>
+                      <cell id="{34d9b68a-6704-48d9-9db3-75dfd9fe6330}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Berth Number" languagecode="1033" />
+                        </labels>
+                        <control id="kn_berthnumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="kn_berthnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{c0cd1335-d701-4f73-b12e-9005e6d72357}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
                           <label description="Submitted On" languagecode="1033" />
